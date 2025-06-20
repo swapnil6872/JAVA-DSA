@@ -17,7 +17,7 @@ public class trapingWater {
         for (int i = n - 2; i >= 0; i--) {
             rightBoundry[i] = Math.max(nums[i], rightBoundry[i + 1]);
         }
-
+ 
         // calculate trapwater
         // wholewater = min(leftboudry , rightboudry);
         // tapwater = (wholewater hight - barhight )* width;

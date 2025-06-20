@@ -1,44 +1,59 @@
 public class spiralMatrix {
 
-    public static void spiralM(int arr[][]) {
+    public static void smatrix(int arr[][]) {
 
-        int top = 0, bottom = arr.length - 1;
-        int left = 0, right = arr[0].length - 1;
+        int starRow = 0, endRow = arr.length;
+        int starCol = 0, endCol = arr[0].length;
 
-        while (top <= bottom && left <= right) {
-            // Traverse top row: left to right
-            for (int i = left; i <= right; i++) {
-                System.out.print(arr[top][i] + " ");
+        while (starRow <= endRow && starCol <= endCol) {
+            // top
+            for (int i = starCol; i < endCol; i++) {
+
+                System.out.print(arr[starRow][i] + " ");
             }
-            top++;
-
-            // Traverse right column: top to bottom
-            for (int i = top; i <= bottom; i++) {
-                System.out.print(arr[i][right] + " ");
+            // right
+            for (int j = starRow + 1; j < endRow; j++) {
+                  if (starRow==endRow) {
+                    break;
+                  }
+                System.out.print(arr[j][endCol - 1] + " ");
             }
-            right--;
 
-            // Traverse bottom row: right to left
-            if (top <= bottom) {
-                for (int i = right; i >= left; i--) {
-                    System.out.print(arr[bottom][i] + " ");
+            // bottom
+            for (int i = endCol - 2; i >= starCol; i--) {
+                if (endCol-2 == starCol) {
+                    break;
                 }
-                bottom--;
+                System.out.print(arr[endRow - 1][i] + " ");
+            }
+            // left
+            for (int j = endRow - 1 - 1; j > starRow; j--) {
+                System.out.print(arr[j][starCol] + " ");
             }
 
-            // Traverse left column: bottom to top
-            if (left <= right) {
-                for (int i = bottom; i >= top; i--) {
-                    System.out.print(arr[i][left] + " ");
-                }
-                left++;
-            }
+            starCol++;
+            starRow++;
+            endCol--;
+            endRow--;
         }
     }
 
     public static void main(String[] args) {
-        int matrix[][] = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 }, { 13, 14, 15, 16 } };
-        spiralM(matrix);
+
+        // int arr[][]= { {1,2,3} ,
+        //                {5,6,7} ,
+        //                {8,10,11}};
+
+        int arr[][] = {
+                { 1, 2, 3, 4, 5, 6 },
+                { 7, 8, 9, 10, 11, 12 },
+                { 13, 14, 15, 16, 17, 18 },
+                { 19, 20, 21, 22, 23, 24 },
+                { 25, 26, 27, 28, 29, 30 }
+        };
+
+        smatrix(arr);
+
     }
 
 }
